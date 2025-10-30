@@ -171,10 +171,6 @@ class OHEditor:
                     view_range,
                     'The `view_range` parameter is not allowed when `path` points to a directory.',
                 )
-
-            _, stdout, stderr = run_shell_cmd(
-                rf"find {path} -maxdepth 2 -not -path '*/\.*'"
-            )
             if not stderr:
                 stdout = f"Here's the files and directories up to 2 levels deep in {path}, excluding hidden items:\n{stdout}\n"
             return CLIResult(output=stdout, error=stderr)
@@ -218,7 +214,7 @@ class OHEditor:
             )
 
         if end_line == -1:
-            file_content = '\n'.join(file_content_lines[start_line - 1 :])
+            pass
         else:
             file_content = '\n'.join(file_content_lines[start_line - 1 : end_line])
         return CLIResult(output=self._make_output(file_content, str(path), start_line))
