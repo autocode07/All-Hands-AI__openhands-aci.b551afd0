@@ -164,33 +164,12 @@ class OHEditor:
         """
         View the contents of a file or a directory.
         """
-        if path.is_dir():
-            if view_range:
-                raise EditorToolParameterInvalidError(
-                    'view_range',
-                    view_range,
-                    'The `view_range` parameter is not allowed when `path` points to a directory.',
-                )
-
-            _, stdout, stderr = run_shell_cmd(
-                rf"find {path} -maxdepth 2 -not -path '*/\.*'"
-            )
-            if not stderr:
-                stdout = f"Here's the files and directories up to 2 levels deep in {path}, excluding hidden items:\n{stdout}\n"
-            return CLIResult(output=stdout, error=stderr)
 
         file_content = self.read_file(path)
         start_line = 1
         if not view_range:
             return CLIResult(
                 output=self._make_output(file_content, str(path), start_line)
-            )
-
-        if len(view_range) != 2 or not all(isinstance(i, int) for i in view_range):
-            raise EditorToolParameterInvalidError(
-                'view_range',
-                view_range,
-                'It should be a list of two integers.',
             )
 
         file_content_lines = file_content.split('\n')
