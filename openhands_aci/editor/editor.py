@@ -40,7 +40,8 @@ class OHEditor:
     TOOL_NAME = 'oh_editor'
 
     def __init__(self):
-        self._file_history: dict[Path, list[str]] = defaultdict(list)
+        """TODO: Implement this function"""
+        self._file_history = defaultdict(list)
         self._linter = DefaultLinter()
 
     def __call__(
