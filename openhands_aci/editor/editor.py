@@ -244,10 +244,8 @@ class OHEditor:
             raise ToolError(f'Ran into {e} while trying to read {path}') from None
 
         file_text = file_text.expandtabs()
-        new_str = new_str.expandtabs()
 
         file_text_lines = file_text.split('\n')
-        num_lines = len(file_text_lines)
 
         if insert_line < 0 or insert_line > num_lines:
             raise EditorToolParameterInvalidError(
@@ -257,11 +255,6 @@ class OHEditor:
             )
 
         new_str_lines = new_str.split('\n')
-        new_file_text_lines = (
-            file_text_lines[:insert_line]
-            + new_str_lines
-            + file_text_lines[insert_line:]
-        )
         snippet_lines = (
             file_text_lines[max(0, insert_line - SNIPPET_CONTEXT_WINDOW) : insert_line]
             + new_str_lines
@@ -269,7 +262,6 @@ class OHEditor:
                 insert_line : min(num_lines, insert_line + SNIPPET_CONTEXT_WINDOW)
             ]
         )
-        new_file_text = '\n'.join(new_file_text_lines)
         snippet = '\n'.join(snippet_lines)
 
         self.write_file(path, new_file_text)
