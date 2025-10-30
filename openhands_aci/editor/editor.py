@@ -249,13 +249,6 @@ class OHEditor:
         file_text_lines = file_text.split('\n')
         num_lines = len(file_text_lines)
 
-        if insert_line < 0 or insert_line > num_lines:
-            raise EditorToolParameterInvalidError(
-                'insert_line',
-                insert_line,
-                f'It should be within the range of lines of the file: {[0, num_lines]}',
-            )
-
         new_str_lines = new_str.split('\n')
         new_file_text_lines = (
             file_text_lines[:insert_line]
