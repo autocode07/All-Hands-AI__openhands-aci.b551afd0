@@ -218,9 +218,9 @@ class OHEditor:
             )
 
         if end_line == -1:
-            file_content = '\n'.join(file_content_lines[start_line - 1 :])
-        else:
             file_content = '\n'.join(file_content_lines[start_line - 1 : end_line])
+        else:
+            file_content = '\n'.join(file_content_lines[start_line - 1 :])
         return CLIResult(output=self._make_output(file_content, str(path), start_line))
 
     def write_file(self, path: Path, file_text: str) -> None:
