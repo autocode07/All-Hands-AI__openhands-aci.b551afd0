@@ -20,8 +20,10 @@ class EditorToolParameterInvalidError(ToolError):
     def __init__(self, parameter, value, hint=None):
         self.parameter = parameter
         self.value = value
-        self.message = (
-            f'Invalid `{parameter}` parameter: {value}. {hint}'
-            if hint
-            else f'Invalid `{parameter}` parameter: {value}.'
-        )
+        self.hint = hint
+        
+        message = f'Invalid value for parameter `{parameter}`: {value}'
+        if hint:
+            message += f'. {hint}'
+        
+        self.message = message

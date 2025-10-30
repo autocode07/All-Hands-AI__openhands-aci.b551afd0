@@ -7,20 +7,16 @@ from .prompts import CONTENT_TRUNCATED_NOTICE
 @dataclass
 class ToolResult:
     """Represents the result of a tool execution."""
-
     output: str | None = None
     error: str | None = None
 
     def __bool__(self):
-        return any(getattr(self, field.name) for field in fields(self))
+        """TODO: Implement this function"""
+        pass
 
-    def to_dict(self, extra_field: dict | None = None) -> dict:
-        result = asdict(self)
-
-        # Add extra fields if provided
-        if extra_field:
-            result.update(extra_field)
-        return result
+    def to_dict(self, extra_field: (dict | None)=None) ->dict:
+        """TODO: Implement this function"""
+        pass
 
 
 @dataclass
