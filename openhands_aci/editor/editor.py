@@ -381,26 +381,3 @@ class OHEditor:
         """
         Run linting on file changes and return formatted results.
         """
-        # Create a temporary directory
-        with tempfile.TemporaryDirectory() as temp_dir:
-            # Create paths with exact filenames in temp directory
-            temp_old = Path(temp_dir) / f'old.{path.name}'
-            temp_new = Path(temp_dir) / f'new.{path.name}'
-
-            # Write content to temporary files
-            temp_old.write_text(old_content)
-            temp_new.write_text(new_content)
-
-            # Run linting on the changes
-            results = self._linter.lint_file_diff(str(temp_old), str(temp_new))
-
-            if not results:
-                return 'No linting issues found in the changes.'
-
-            # Format results
-            output = ['Linting issues found in the changes:']
-            for result in results:
-                output.append(
-                    f'- Line {result.line}, Column {result.column}: {result.message}'
-                )
-            return '\n'.join(output) + '\n'
